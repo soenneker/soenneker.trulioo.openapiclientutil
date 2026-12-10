@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Trulioo.HttpClients" Version="11.0.200" />
+        <PackageReference Include="Soenneker.Trulioo.HttpClients" Version="11.0.201" />
         <PackageReference Include="Soenneker.Trulioo.OpenApiClient" Version="11.0.67" />
     </ItemGroup>
 </Project>
