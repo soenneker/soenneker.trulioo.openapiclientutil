@@ -14,6 +14,7 @@ namespace Soenneker.Trulioo.OpenApiClientUtil;
 /// <inheritdoc cref="ITruliooOpenApiClientUtil" />
 public sealed class TruliooOpenApiClientUtil : ITruliooOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<TruliooOpenApiClient> _client;
 
     public TruliooOpenApiClientUtil(ITruliooOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class TruliooOpenApiClientUtil : ITruliooOpenApiClientUtil
             var clientProvider = (ITruliooOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new TruliooOpenApiClient(requestAdapter);
         });
